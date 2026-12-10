@@ -19,10 +19,11 @@ const KIND_PREFIX: Record<LogEntry['kind'], string> = {
 
 export function Feed({ log }: { log: LogEntry[] }) {
   const bottomRef = useRef<HTMLDivElement>(null);
+  const lastId = log[log.length - 1]?.id;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [log.length]);
+  }, [lastId]);
 
   return (
     <div className="flex h-full flex-col overflow-hidden">

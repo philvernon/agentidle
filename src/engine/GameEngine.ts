@@ -1,6 +1,7 @@
 import { generateContract, initialContracts } from './contracts';
 import { AGENT_TIERS } from './tiers';
-import type { Agent, GameState, LogEntry, LogKind } from './types';
+import { SAVE_VERSION } from './types';
+import type { Agent, GameState, LogEntry, LogKind, SaveFile } from './types';
 
 const MAX_LOG = 200;
 const CONTRACT_REFRESH_SECONDS = 20;
@@ -21,7 +22,17 @@ export class GameEngine {
   private contractTimer = 0;
 
   constructor() {
-    this.state = {
+    this.state = this.freshState();
+    nextAgentNum = 1;
+    nextLogId = 1;
+    this.contractTimer = 0;
+    this.log('system', 'ORCHESTRATOR OS v0.1 — boot sequence complete.');
+    this.log('narrative', 'Welcome, Orchestrator. AI productivity is up 340% this quarter. Clients are eager.');
+    this.log('system', 'Hire an agent, accept a contract, and get to work.');
+  }
+
+  private freshState(): GameState {
+    return {
       money: 100,
       reputation: 0,
       publicTrust: 100,
@@ -37,9 +48,44 @@ export class GameEngine {
       narrativeFlags: {},
       log: [],
     };
-    this.log('system', 'ORCHESTRATOR OS v0.1 — boot sequence complete.');
-    this.log('narrative', 'Welcome, Orchestrator. AI productivity is up 340% this quarter. Clients are eager.');
-    this.log('system', 'Hire an agent, accept a contract, and get to work.');
+  }
+
+  reset() {
+    this.state = this.freshState();
+    nextAgentNum = 1;
+    nextLogId = 1;
+    this.contractTimer = 0;
+    this.log('system', 'ORCHESTRATOR OS v0.1 — system reset.');
+    this.emit();
+  }
+
+  serialize(): string {
+    const save: SaveFile = {
+      version: SAVE_VERSION,
+      state: this.state,
+      nextAgentNum,
+      nextLogId,
+      contractTimer: this.contractTimer,
+    };
+    return JSON.stringify(save);
+  }
+
+  static deserialize(json: string): GameEngine | null {
+    let save: SaveFile;
+    try {
+      save = JSON.parse(json) as SaveFile;
+    } catch {
+      return null;
+    }
+    if (save.version !== SAVE_VERSION || !save.state || typeof save.state.money !== 'number') {
+      return null;
+    }
+    const engine = new GameEngine();
+    engine.state = save.state;
+    nextAgentNum = save.nextAgentNum;
+    nextLogId = save.nextLogId;
+    engine.contractTimer = save.contractTimer;
+    return engine;
   }
 
   getState(): GameState {
@@ -101,6 +147,7 @@ export class GameEngine {
   assignAgent(contractId: string, agentId: string): boolean {
     const task = this.state.activeTasks.find((t) => t.contractId.id === contractId);
     if (!task) return false;
+    if (task.agentId !== null) return false;
     const agent = this.state.agents.find((a) => a.id === agentId);
     if (!agent || agent.status !== 'idle') return false;
     agent.status = 'working';
@@ -171,6 +218,7 @@ export class GameEngine {
     }
 
     this.checkPhaseTransition();
+    this.checkWealthNarrative();
     this.emit();
   }
 

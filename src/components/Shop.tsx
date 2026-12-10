@@ -66,7 +66,9 @@ export function Shop({
             state.availableContracts.map((c) => (
               <div key={c.id} className="border border-[var(--term-border)] p-2">
                 <div className="flex justify-between gap-2">
-                  <span className="truncate">{c.title}</span>
+                  <span className="truncate">
+                    <span className="text-[var(--term-dim)]">[{c.id}]</span> {c.title}
+                  </span>
                   <span className="shrink-0 text-[var(--term-amber)]">${c.reward}</span>
                 </div>
                 <p className="text-[var(--term-dim)]">{c.description}</p>
