@@ -14,8 +14,8 @@ function App() {
   return (
     <div className="flex h-full">
       <main className="flex min-w-0 flex-1 flex-col">
-        <Transcript state={state} onAccept={acceptContract} onDecline={declineContract} />
-        <PromptBox state={state} />
+        <Transcript state={state} />
+        <PromptBox state={state} onAccept={acceptContract} onDecline={declineContract} />
       </main>
       <RightPanel
         state={state}

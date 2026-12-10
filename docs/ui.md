@@ -31,9 +31,9 @@ Module side effects (created once at import):
 All components are pure props-in/callbacks-out; none read the store directly except `App`.
 
 - **`App.tsx`** — flex layout: transcript column (Transcript + PromptBox) left, RightPanel right. Subscribes to `s.state` once and passes slices down.
-- **`Transcript`** — renders `state.log` as opencode-style messages, then current contract offers as interactive blocks (mauve left accent bar, accept/decline buttons). Per-kind styling: system = dim `▪` line, success = green `✓`, failure = red `✗`, narrative = peach paragraph, news = teal blockquote. Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
-- **`RightPanel`** — local `useState` tab state (`fleet | shop`). Fleet: active tasks (progress bar when assigned, idle-agent assign buttons when not) + agent roster with status. Shop: hire tier buttons (disabled when unaffordable) + infrastructure upgrade. Contract offers live in the transcript, not here.
-- **`PromptBox`** — decorative opencode prompt box: blinking block cursor, phase name line (`Honeymoon · AgentIdle · phase 1/3`), and a status footer with money / reputation (trust only from phase 2).
+- **`Transcript`** — narrative-forward log stream in a centered reading column. Narrative = readable paragraph, news = quiet blockquote, mechanical events (system/success/failure) = small muted one-liners with timestamps (success/failure get a subtle tint). Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
+- **`RightPanel`** — local `useState` tab state (`fleet | shop`). Fleet: active tasks (progress bar when assigned, idle-agent assign buttons when not) + agent roster with status. Shop: hire tier buttons (disabled when unaffordable) + infrastructure upgrade.
+- **`PromptBox`** — the bottom console deck, split in two. Left: conversational directives (roadmap narrative actions, rendered as disabled "soon" rows). Right: contract offers as block buttons in a grid — click to select (mauve highlight), then accept/decline below act on the selection. Status footer with phase name and money / reputation (trust only from phase 2).
 
 ## Styling
 

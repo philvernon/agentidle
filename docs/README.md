@@ -22,10 +22,10 @@ Stack: Vite 8 + React 19 + TypeScript, Zustand (state bridge), Tailwind v4 (`@ta
 | `src/engine/contracts.ts` | 50 | Contract templates (phase-gated) + `generateContract()` / `initialContracts()` |
 | `src/engine/GameEngine.ts` | 276 | Core simulation: state, `tick()`, commands, phase transitions, save/load/reset. Pure TS — no React imports |
 | `src/store/gameStore.ts` | 96 | Zustand store: engine instance, `sync()` snapshot publisher, tick + autosave intervals |
-| `src/App.tsx` | 35 | Layout shell: transcript column + right panel |
-| `src/components/Transcript.tsx` | 128 | opencode-style conversation log + contract offer blocks with accept/decline buttons |
+| `src/App.tsx` | 29 | Layout shell: transcript column + right panel |
+| `src/components/Transcript.tsx` | 47 | Narrative-forward log stream (quiet mechanical one-liners, readable narrative paragraphs) |
 | `src/components/RightPanel.tsx` | 240 | Fleet \| Shop tabbed panel: tasks, agent roster, hire, infrastructure |
-| `src/components/PromptBox.tsx` | 37 | Decorative opencode prompt box (blinking cursor) + status footer |
+| `src/components/PromptBox.tsx` | 106 | Bottom console deck: directive rows (roadmap) + contract offer grid with accept/decline |
 
 ## Docs
 
