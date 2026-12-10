@@ -47,13 +47,14 @@ export interface LogEntry {
 
 export type Phase = 1 | 2 | 3;
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export interface SaveFile {
   version: number;
   state: GameState;
   nextAgentNum: number;
   nextLogId: number;
+  nextContractId: number;
   contractTimer: number;
 }
 

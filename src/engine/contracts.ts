@@ -30,6 +30,14 @@ const TEMPLATES: ContractTemplate[] = [
 
 let nextId = 1;
 
+export function getContractCounter(): number {
+  return nextId;
+}
+
+export function setContractCounter(n: number) {
+  nextId = n;
+}
+
 export function generateContract(phase: Phase): Contract {
   const pool = TEMPLATES.filter((t) => t.minPhase <= phase);
   const template = pool[Math.floor(Math.random() * pool.length)];

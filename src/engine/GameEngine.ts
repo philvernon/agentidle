@@ -1,4 +1,4 @@
-import { generateContract, initialContracts } from './contracts';
+import { generateContract, getContractCounter, initialContracts, setContractCounter } from './contracts';
 import { AGENT_TIERS } from './tiers';
 import { SAVE_VERSION } from './types';
 import type { Agent, GameState, LogEntry, LogKind, SaveFile } from './types';
@@ -65,6 +65,7 @@ export class GameEngine {
       state: this.state,
       nextAgentNum,
       nextLogId,
+      nextContractId: getContractCounter(),
       contractTimer: this.contractTimer,
     };
     return JSON.stringify(save);
@@ -84,6 +85,7 @@ export class GameEngine {
     engine.state = save.state;
     nextAgentNum = save.nextAgentNum;
     nextLogId = save.nextLogId;
+    setContractCounter(save.nextContractId);
     engine.contractTimer = save.contractTimer;
     return engine;
   }
