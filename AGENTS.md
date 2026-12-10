@@ -2,7 +2,7 @@
 
 ## What this is
 
-"Agent Incremental": an incremental/idle game where the player orchestrates AI agents completing contracts, across a 3-phase narrative (Honeymoon → Slop → Agentic Economy). Terminal aesthetic. Prototype stage — a full UI redesign is planned next; the engine is intended to be kept and extended.
+"Agent Incremental": an incremental/idle game where the player orchestrates AI agents completing contracts, across a 3-phase narrative (Honeymoon → Slop → Agentic Economy). Terminal aesthetic. Prototype stage — the UI was redesigned opencode-style on branch `ui/opencode-redesign` (transcript + prompt deck + right panel); the engine is intended to be kept and extended.
 
 ## Commands
 
@@ -38,6 +38,8 @@ Other rules:
 - Module-level `setInterval`s aren't cleared on HMR (dev-only leak).
 - Phase 3 "pipelines / agent-to-agent automation" is narrative flavor only, no mechanic yet.
 - Scaffold demo assets in `src/assets/` are orphaned.
+- The prompt deck's directive rows ("summarize today's news", etc.) are disabled placeholders for the future conversational/narrative-action track.
+- Reputation and public trust are tracked but mechanically inert — nothing gates on them yet.
 
 ## Conventions
 

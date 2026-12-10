@@ -5,7 +5,7 @@
 ```
 ┌─────────────────────────────────────────────┐
 │ UI (React)                                  │
-│  App → Header / Feed / Fleet / Shop         │
+│  App → Transcript / PromptBox / RightPanel  │
 │         ▲ reads state    │ dispatches       │
 │         │                ▼ actions          │
 │  gameStore.ts (Zustand)                     │
@@ -37,7 +37,7 @@ The engine mutates one `GameState` object in place for performance and simplicit
 - All publishing goes through `sync()` in `gameStore.ts`, which copies every level components read: top-level state, each `Agent`, each `ActiveTask`.
 - If you add `React.memo` or `useMemo` on nested game objects, this invariant is what keeps them correct. If you add a new mutable collection to `GameState`, copy it in `sync()` too.
 
-Longer-term alternative (planned for the redesign): make the engine emit immutable snapshots on change and subscribe Zustand directly, removing `sync()` entirely.
+Longer-term alternative (not done): make the engine emit immutable snapshots on change and subscribe Zustand directly, removing `sync()` entirely. The opencode-style UI redesign kept the polling + `sync()` model.
 
 ## ID generation
 
