@@ -22,11 +22,10 @@ Stack: Vite 8 + React 19 + TypeScript, Zustand (state bridge), Tailwind v4 (`@ta
 | `src/engine/contracts.ts` | 50 | Contract templates (phase-gated) + `generateContract()` / `initialContracts()` |
 | `src/engine/GameEngine.ts` | 276 | Core simulation: state, `tick()`, commands, phase transitions, save/load/reset. Pure TS — no React imports |
 | `src/store/gameStore.ts` | 96 | Zustand store: engine instance, `sync()` snapshot publisher, tick + autosave intervals |
-| `src/App.tsx` | 38 | Layout shell: Header, three panels |
-| `src/components/Header.tsx` | 33 | Money / reputation / trust readout + phase banner |
-| `src/components/Feed.tsx` | 43 | Scrolling system log (left panel), auto-scrolls on new entries |
-| `src/components/Fleet.tsx` | 104 | Active tasks with assign buttons + agent roster with progress bars (center panel) |
-| `src/components/Shop.tsx` | 108 | Tabbed HIRE / CONTRACTS / INFRA panel (right) |
+| `src/App.tsx` | 35 | Layout shell: transcript column + right panel |
+| `src/components/Transcript.tsx` | 128 | opencode-style conversation log + contract offer blocks with accept/decline buttons |
+| `src/components/RightPanel.tsx` | 240 | Fleet \| Shop tabbed panel: tasks, agent roster, hire, infrastructure |
+| `src/components/PromptBox.tsx` | 37 | Decorative opencode prompt box (blinking cursor) + status footer |
 
 ## Docs
 

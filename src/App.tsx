@@ -1,7 +1,6 @@
-import { Feed } from './components/Feed';
-import { Fleet } from './components/Fleet';
-import { Header } from './components/Header';
-import { Shop } from './components/Shop';
+import { PromptBox } from './components/PromptBox';
+import { RightPanel } from './components/RightPanel';
+import { Transcript } from './components/Transcript';
 import { useGameStore } from './store/gameStore';
 
 function App() {
@@ -13,25 +12,17 @@ function App() {
   const buyInfrastructure = useGameStore((s) => s.buyInfrastructure);
 
   return (
-    <div className="flex h-full flex-col">
-      <Header state={state} />
-      <main className="grid min-h-0 flex-1 grid-cols-[1fr_1.2fr_0.8fr]">
-        <section className="min-h-0 border-r border-[var(--term-border)]">
-          <Feed log={state.log} />
-        </section>
-        <section className="min-h-0 border-r border-[var(--term-border)]">
-          <Fleet state={state} onAssign={assignAgent} />
-        </section>
-        <section className="min-h-0">
-          <Shop
-            state={state}
-            onHire={hireAgent}
-            onAccept={acceptContract}
-            onDecline={declineContract}
-            onBuyInfra={buyInfrastructure}
-          />
-        </section>
+    <div className="flex h-full">
+      <main className="flex min-w-0 flex-1 flex-col">
+        <Transcript state={state} onAccept={acceptContract} onDecline={declineContract} />
+        <PromptBox state={state} />
       </main>
+      <RightPanel
+        state={state}
+        onHire={hireAgent}
+        onAssign={assignAgent}
+        onBuyInfra={buyInfrastructure}
+      />
     </div>
   );
 }

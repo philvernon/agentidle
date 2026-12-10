@@ -1,6 +1,6 @@
 # UI Layer
 
-React presentation layer. All state flows through the Zustand store in `src/store/gameStore.ts`; components are presentational and receive data + callbacks via props.
+React presentation layer, styled after the opencode TUI: a conversation transcript on the left, a tabbed right panel, and a decorative prompt box at the bottom. All state flows through the Zustand store in `src/store/gameStore.ts`; components are presentational and receive data + callbacks via props.
 
 ## Store (`gameStore.ts`)
 
@@ -30,30 +30,17 @@ Module side effects (created once at import):
 
 All components are pure props-in/callbacks-out; none read the store directly except `App`.
 
-- **`App.tsx`** — grid layout: Feed (left) / Fleet (center) / Shop (right), Header on top. Subscribes to `s.state` once and passes slices down.
-- **`Header`** — money, reputation, public trust (trust only rendered from phase 2), phase name banner.
-- **`Feed`** — renders `state.log`. Color/prefix per `LogKind` (`KIND_STYLES` / `KIND_PREFIX` maps). Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
-- **`Fleet`** — two sections: ACTIVE TASKS (progress bar when assigned; idle-agent assign buttons when not) and AGENTS (status + progress per agent, tier name via `getTier`).
-- **`Shop`** — local `useState` tab state (`hire | contracts | infra`). Contract cards show `[id]`, title, reward, description, rep/trust deltas, ACCEPT/DECLINE. Hire buttons disable when unaffordable.
+- **`App.tsx`** — flex layout: transcript column (Transcript + PromptBox) left, RightPanel right. Subscribes to `s.state` once and passes slices down.
+- **`Transcript`** — renders `state.log` as opencode-style messages, then current contract offers as interactive blocks (mauve left accent bar, accept/decline buttons). Per-kind styling: system = dim `▪` line, success = green `✓`, failure = red `✗`, narrative = peach paragraph, news = teal blockquote. Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
+- **`RightPanel`** — local `useState` tab state (`fleet | shop`). Fleet: active tasks (progress bar when assigned, idle-agent assign buttons when not) + agent roster with status. Shop: hire tier buttons (disabled when unaffordable) + infrastructure upgrade. Contract offers live in the transcript, not here.
+- **`PromptBox`** — decorative opencode prompt box: blinking block cursor, phase name line (`Honeymoon · AgentIdle · phase 1/3`), and a status footer with money / reputation (trust only from phase 2).
 
 ## Styling
 
-Tailwind v4 with CSS variables defined in `src/index.css`:
-
-| Variable | Use |
-|---|---|
-| `--term-bg` / `--term-panel` | backgrounds |
-| `--term-border` | panel borders |
-| `--term-green` | primary text (terminal phosphor) |
-| `--term-dim` | secondary/muted text |
-| `--term-amber` | money, narrative events |
-| `--term-red` | failures, errors |
-| `--term-cyan` | news, reputation |
-
-Monospace stack throughout; 13px base. No component library.
+Tailwind v4 with the Catppuccin Mocha palette via `@catppuccin/tailwindcss` (`@import "@catppuccin/tailwindcss/mocha.css"` in `src/index.css`). Use `ctp-*` color utilities (`bg-ctp-base`, `text-ctp-mauve`, etc.). Monospace stack throughout; 13px base. No component library.
 
 ## Conventions for new UI
 
 - Never import the engine from a component — go through store actions.
 - Never mutate `state` props; dispatch an action instead.
-- New log message types: extend `LogKind` in `engine/types.ts` and add entries to `KIND_STYLES`/`KIND_PREFIX` in `Feed.tsx`.
+- New log message types: extend `LogKind` in `engine/types.ts` and add a branch to `LogLine` in `Transcript.tsx`.

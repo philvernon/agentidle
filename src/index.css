@@ -1,15 +1,5 @@
 @import 'tailwindcss';
-
-:root {
-  --term-bg: #0a0e0a;
-  --term-panel: #0f150f;
-  --term-border: #1d2b1d;
-  --term-green: #4ade80;
-  --term-dim: #3f6b4a;
-  --term-amber: #fbbf24;
-  --term-red: #f87171;
-  --term-cyan: #67e8f9;
-}
+@import '@catppuccin/tailwindcss/mocha.css';
 
 html,
 body,
@@ -19,8 +9,8 @@ body,
 }
 
 body {
-  background: var(--term-bg);
-  color: var(--term-green);
+  background: var(--color-ctp-base);
+  color: var(--color-ctp-text);
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 13px;
 }
@@ -29,9 +19,24 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--term-bg);
+  background: var(--color-ctp-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--term-border);
+  background: var(--color-ctp-surface1);
   border-radius: 4px;
+}
+
+@keyframes ctp-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: ctp-blink 1.1s step-end infinite;
 }
