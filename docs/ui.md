@@ -33,7 +33,7 @@ All components are pure props-in/callbacks-out; none read the store directly exc
 - **`App.tsx`** — flex layout: transcript column (Transcript + PromptBox) left, RightPanel right. Subscribes to `s.state` once and passes slices down.
 - **`Transcript`** — narrative-forward log stream in a centered reading column. Narrative = readable paragraph, news = quiet blockquote, mechanical events (system/success/failure) = small muted one-liners with timestamps (success/failure get a subtle tint). Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
 - **`RightPanel`** — local `useState` tab state (`fleet | shop`). Fleet: active tasks (progress bar when assigned, idle-agent assign buttons when not) + agent roster with status. Shop: hire tier buttons (disabled when unaffordable) + infrastructure upgrade.
-- **`PromptBox`** — the bottom console deck, split in two. Left: conversational directives (roadmap narrative actions, rendered as disabled "soon" rows). Right: contract offers as block buttons in a grid — click to select (mauve highlight), then accept/decline below act on the selection. Status footer with phase name and money / reputation (trust only from phase 2).
+- **`PromptBox`** — the bottom console deck: one opencode-style text box (mauve left accent bar, flat surface background, no outline borders) with two columns inside. Left: conversational directives (roadmap narrative actions, rendered as disabled "soon" rows). Right: contract offers as flat block buttons in a grid — click to select (brighter bg + lavender title), then accept/decline below act on the selection. Plain status footer with phase name and money / reputation (trust only from phase 2).
 
 ## Styling
 
