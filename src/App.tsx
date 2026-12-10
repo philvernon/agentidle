@@ -1,4 +1,3 @@
-import { CommandBar } from './components/CommandBar';
 import { Feed } from './components/Feed';
 import { Fleet } from './components/Fleet';
 import { Header } from './components/Header';
@@ -12,7 +11,6 @@ function App() {
   const declineContract = useGameStore((s) => s.declineContract);
   const assignAgent = useGameStore((s) => s.assignAgent);
   const buyInfrastructure = useGameStore((s) => s.buyInfrastructure);
-  const runCommand = useGameStore((s) => s.runCommand);
 
   return (
     <div className="flex h-full flex-col">
@@ -34,7 +32,6 @@ function App() {
           />
         </section>
       </main>
-      <CommandBar onSubmit={runCommand} />
     </div>
   );
 }

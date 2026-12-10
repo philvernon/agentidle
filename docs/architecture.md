@@ -5,13 +5,11 @@
 ```
 ┌─────────────────────────────────────────────┐
 │ UI (React)                                  │
-│  App → Header / Feed / Fleet / Shop /       │
-│        CommandBar                           │
+│  App → Header / Feed / Fleet / Shop         │
 │         ▲ reads state    │ dispatches       │
 │         │                ▼ actions          │
 │  gameStore.ts (Zustand)                     │
 │   - holds snapshot of engine state          │
-│   - routes slash commands                   │
 │   - owns tick + autosave intervals          │
 └───────────────┬─────────────────────────────┘
                 │ engine.tick() / commands
@@ -49,5 +47,5 @@ Longer-term alternative (planned for the redesign): make the engine emit immutab
 
 - Engine's `subscribe()`/`emit()` listener machinery is unused (store polls instead) — candidate for deletion or adoption.
 - Module-level `setInterval`s are not cleared on HMR; dev sessions accumulate orphaned tick loops.
-- No UI buttons for save/reset yet (commands `/save`, `/reset` exist).
+- No UI for save/reset yet — `saveGame()` / `resetGame()` exist as store actions but nothing renders them.
 - Pipelines / agent-to-agent automation (phase 3 mechanic) is narrative-only so far.

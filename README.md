@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Hire an agent, accept a contract from the right panel, assign it in the center panel, and collect the money. Type `/help` in the command bar for keyboard commands (`/hire`, `/accept`, `/status`, ...). Progress autosaves to localStorage every 5 seconds; `/reset` starts over.
+Hire an agent, accept a contract from the right panel, assign it in the center panel, and collect the money. Progress autosaves to localStorage every 5 seconds.
 
 ## Phases
 
@@ -22,8 +22,8 @@ Hire an agent, accept a contract from the right panel, assign it in the center p
 Two layers, strictly separated:
 
 - **`src/engine/`** — pure TypeScript game simulation (state, tick loop, contracts, save/load). Zero React imports.
-- **`src/store/gameStore.ts`** — Zustand bridge: owns the engine instance, publishes snapshots at 10Hz, routes slash commands.
-- **`src/components/`** — presentational React: Header, Feed (log), Fleet (agents/tasks), Shop (hire/contracts/infra), CommandBar.
+- **`src/store/gameStore.ts`** — Zustand bridge: owns the engine instance, publishes snapshots at 10Hz.
+- **`src/components/`** — presentational React: Header, Feed (log), Fleet (agents/tasks), Shop (hire/contracts/infra).
 
 ## Docs
 

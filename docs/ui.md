@@ -15,8 +15,9 @@ acceptContract(id)
 declineContract(id)
 assignAgent(contractId, agentId)
 buyInfrastructure()
-runCommand(input)   // slash-command router
 ```
+
+`saveGame()` / `resetGame()` exist as store actions but no UI renders them yet.
 
 Module side effects (created once at import):
 
@@ -25,31 +26,15 @@ Module side effects (created once at import):
 - `beforeunload`: final autosave
 - Init: loads save via `GameEngine.deserialize`, falls back to new game
 
-## Slash commands (`runCommand`)
-
-| Command | Effect |
-|---|---|
-| `/hire <tier>` | tier is `nano` \| `mid` \| `pro` \| `agi`; logs usage on failure |
-| `/accept <id>` | id shown on contract cards, e.g. `/accept c3` |
-| `/decline <id>` | remove an offer |
-| `/infra` | buy a task slot |
-| `/status` | log money / rep / trust / agents / phase |
-| `/save` | manual save |
-| `/reset` | wipe save and restart (no confirmation) |
-| `/help` | list commands |
-
-Unknown commands log an error. Commands that fail inside the engine (e.g. accepting with full slots) surface as feed log entries, not UI errors.
-
 ## Components
 
 All components are pure props-in/callbacks-out; none read the store directly except `App`.
 
-- **`App.tsx`** — grid layout: Feed (left) / Fleet (center) / Shop (right), Header on top, CommandBar at bottom. Subscribes to `s.state` once and passes slices down.
+- **`App.tsx`** — grid layout: Feed (left) / Fleet (center) / Shop (right), Header on top. Subscribes to `s.state` once and passes slices down.
 - **`Header`** — money, reputation, public trust (trust only rendered from phase 2), phase name banner.
 - **`Feed`** — renders `state.log`. Color/prefix per `LogKind` (`KIND_STYLES` / `KIND_PREFIX` maps). Auto-scrolls via a ref at the bottom; effect depends on the last entry's id (not `log.length`, which stops changing at the 200-entry cap).
 - **`Fleet`** — two sections: ACTIVE TASKS (progress bar when assigned; idle-agent assign buttons when not) and AGENTS (status + progress per agent, tier name via `getTier`).
 - **`Shop`** — local `useState` tab state (`hire | contracts | infra`). Contract cards show `[id]`, title, reward, description, rep/trust deltas, ACCEPT/DECLINE. Hire buttons disable when unaffordable.
-- **`CommandBar`** — controlled input; submits on Enter, clears after dispatch.
 
 ## Styling
 

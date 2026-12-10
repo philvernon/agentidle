@@ -38,10 +38,9 @@ interface GameStore {
   declineContract: (contractId: string) => void;
   assignAgent: (contractId: string, agentId: string) => void;
   buyInfrastructure: () => void;
-  runCommand: (input: string) => void;
 }
 
-export const useGameStore = create<GameStore>((_set, get) => ({
+export const useGameStore = create<GameStore>(() => ({
   state: engine.getState(),
 
   saveGame: () => {
@@ -77,45 +76,6 @@ export const useGameStore = create<GameStore>((_set, get) => ({
 
   buyInfrastructure: () => {
     engine.buyInfrastructure();
-    sync();
-  },
-
-  runCommand: (input) => {
-    const [cmd, ...args] = input.trim().split(/\s+/);
-    const store = get();
-    switch (cmd) {
-      case '/hire':
-        if (!store.hireAgent(args[0])) {
-          engine.log('failure', `Hire failed. Usage: /hire <${['nano', 'mid', 'pro', 'agi'].join('|')}>`);
-        }
-        break;
-      case '/accept':
-        store.acceptContract(args[0]);
-        break;
-      case '/decline':
-        store.declineContract(args[0]);
-        break;
-      case '/infra':
-        store.buyInfrastructure();
-        break;
-      case '/status': {
-        const s = engine.getState();
-        engine.log('system', `Money: $${Math.floor(s.money)} | Rep: ${s.reputation} | Trust: ${Math.round(s.publicTrust)}% | Agents: ${s.agents.length} | Phase: ${s.phase}`);
-        break;
-      }
-      case '/save':
-        store.saveGame();
-        engine.log('system', 'Game saved.');
-        break;
-      case '/reset':
-        store.resetGame();
-        return;
-      case '/help':
-        engine.log('system', 'Commands: /hire <tier> /accept <id> /decline <id> /infra /status /save /reset');
-        break;
-      default:
-        engine.log('failure', `Unknown command: ${cmd}. Try /help`);
-    }
     sync();
   },
 }));
